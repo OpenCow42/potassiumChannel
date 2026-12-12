@@ -2,6 +2,11 @@ import Foundation
 import PotassiumChannelCore
 
 extension KDriveService {
+    /// Lists files associated with a category.
+    public func listCategoryFiles(driveId: Int, categoryId: Int, with includedResources: String? = nil, options: ListKDriveCategoryFilesOptions = .init()) async throws -> CursorPaginatedInfomaniakResponse<[KDriveFileItem]> {
+        try await client.send(KDriveRequests.listCategoryFiles(driveId: driveId, categoryId: categoryId, with: includedResources, options: options))
+    }
+
     /// Lists recent files and directories on a kDrive.
     public func listRecentFiles(
         driveId: Int,

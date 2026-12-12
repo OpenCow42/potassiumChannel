@@ -1417,6 +1417,20 @@ public enum KDriveRequests {
         )
     }
 
+    /// Lists files associated with a category.
+    public static func listCategoryFiles(driveId: Int, categoryId: Int, with includedResources: String? = nil, options: ListKDriveCategoryFilesOptions = .init()) -> APIRequest<CursorPaginatedInfomaniakResponse<[KDriveFileItem]>> {
+        var queryParameters: [QueryParameter] = []
+        if let includedResources { queryParameters.append(QueryParameter(name: "with", value: .string(includedResources))) }
+        if let cursor = options.cursor { queryParameters.append(QueryParameter(name: "cursor", value: .string(cursor))) }
+        if let limit = options.limit { queryParameters.append(QueryParameter(name: "limit", value: .integer(limit))) }
+        if !options.orderBy.isEmpty { queryParameters.append(QueryParameter(name: "order_by", value: .strings(options.orderBy))) }
+        if let order = options.order { queryParameters.append(QueryParameter(name: "order", value: .string(order))) }
+        for (field, direction) in options.orderFor.sorted(by: { $0.key < $1.key }) {
+            queryParameters.append(QueryParameter(name: "order_for[\(field)]", value: .string(direction)))
+        }
+        return APIRequest(method: .get, path: "/3/drive/\(driveId)/categories/\(categoryId)/files", queryParameters: queryParameters)
+    }
+
     /// Creates a request that lists files and actions inside a kDrive directory.
     public static func listAdvancedDirectoryListing(
         driveId: Int,
@@ -2492,9 +2506,7 @@ public enum KDriveRequests {
             queryParameters.append(QueryParameter(name: "per_page", value: .integer(perPage)))
         }
 
-        if let lang {
-            queryParameters.append(QueryParameter(name: "lang", value: .string(lang)))
-        }
+        queryParameters.append(QueryParameter(name: "lang", value: .string(lang ?? "en")))
 
         return APIRequest(
             method: .get,
@@ -2520,9 +2532,7 @@ public enum KDriveRequests {
             queryParameters.append(QueryParameter(name: "per_page", value: .integer(perPage)))
         }
 
-        if let lang {
-            queryParameters.append(QueryParameter(name: "lang", value: .string(lang)))
-        }
+        queryParameters.append(QueryParameter(name: "lang", value: .string(lang ?? "en")))
 
         return APIRequest(
             method: .get,
@@ -2790,6 +2800,7 @@ public enum KDriveRequests {
         return APIRequest(
             method: .post,
             path: "/2/drive/\(driveId)/activities/reports",
+            queryParameters: [QueryParameter(name: "lang", value: .string(options.language ?? "en"))],
             body: body
         )
     }

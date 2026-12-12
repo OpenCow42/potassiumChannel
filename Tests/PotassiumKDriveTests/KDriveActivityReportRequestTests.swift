@@ -74,7 +74,7 @@ struct KDriveActivityReportRequestTests {
         #expect(urlRequest.value(forHTTPHeaderField: "Authorization") == "Bearer test-token")
         #expect(urlRequest.value(forHTTPHeaderField: "Content-Type") == "application/json")
         #expect(urlRequest.url?.path == "/2/drive/100/activities/reports")
-        #expect(URLComponents(url: try #require(urlRequest.url), resolvingAgainstBaseURL: false)?.queryItems == [])
+        #expect(URLComponents(url: try #require(urlRequest.url), resolvingAgainstBaseURL: false)?.queryItems == [URLQueryItem(name: "lang", value: "fr")])
         #expect(payload["actions"] as? [String] == ["file_create", "file_update"])
         #expect(payload["depth"] as? String == "file")
         #expect(payload["files"] as? [Int] == [123, 456])
@@ -84,6 +84,13 @@ struct KDriveActivityReportRequestTests {
         #expect(payload["until"] as? Int == 1_710_086_400)
         #expect(payload["user_id"] as? Int == 42)
         #expect(payload["users"] as? [Int] == [42, 43])
+    }
+
+    @Test("activity report language defaults to English")
+    func reportLanguageDefaults() async throws {
+        let client = InfomaniakAPIClient(configuration: APIClientConfiguration(baseURL: URL(string: "https://api.infomaniak.com")!, bearerToken: "test"))
+        let url = try #require(try await client.makeURLRequest(for: KDriveRequests.createActivityReport(driveId: 1)).url)
+        #expect(URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems == [URLQueryItem(name: "lang", value: "en")])
     }
 
     @Test("kDrive export activity report request matches the OpenAPI path and CSV accept header")

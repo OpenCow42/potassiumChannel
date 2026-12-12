@@ -21,8 +21,18 @@ struct KDriveActivityRequestTests {
         #expect(urlRequest.httpMethod == "GET")
         #expect(urlRequest.value(forHTTPHeaderField: "Authorization") == "Bearer test-token")
         #expect(urlRequest.url?.path == "/2/drive/100/activities")
+        #expect(queryItems.contains(URLQueryItem(name: "lang", value: "en")))
         #expect(queryItems.contains(URLQueryItem(name: "page", value: "1")))
         #expect(queryItems.contains(URLQueryItem(name: "per_page", value: "25")))
+    }
+
+    @Test("activity languages default to English and accept explicit language")
+    func activityLanguageQuery() async throws {
+        let client = InfomaniakAPIClient(configuration: APIClientConfiguration(baseURL: URL(string: "https://api.infomaniak.com")!, bearerToken: "test"))
+        let defaultURL = try #require(try await client.makeURLRequest(for: KDriveRequests.listDriveActivities(driveId: 1)).url)
+        #expect(URLComponents(url: defaultURL, resolvingAgainstBaseURL: false)?.queryItems?.contains(URLQueryItem(name: "lang", value: "en")) == true)
+        let explicitURL = try #require(try await client.makeURLRequest(for: KDriveRequests.listActivities(driveId: 1, lang: "nl")).url)
+        #expect(URLComponents(url: explicitURL, resolvingAgainstBaseURL: false)?.queryItems?.contains(URLQueryItem(name: "lang", value: "nl")) == true)
     }
 
     @Test("kDrive activities response decodes using Swift API names")
