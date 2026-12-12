@@ -29,13 +29,14 @@ struct KChatGetFileInfoRequestTests {
 
     @Test("kChat get file info decodes Mattermost-compatible snake-case file info fields")
     func kChatGetFileInfoDecodesSnakeCaseFields() throws {
-        let json = #"{"id":"file-id","user_id":"user-id","post_id":"post-id","create_at":1,"update_at":2,"delete_at":0,"name":"hello.txt","extension":"txt","size":5,"mime_type":"text/plain","width":0,"height":0,"has_preview_image":false}"#.data(using: .utf8)!
+        let json = #"{"id":"file-id","user_id":"user-id","post_id":"post-id","channel_id":"channel-id","create_at":1,"update_at":2,"delete_at":0,"name":"hello.txt","extension":"txt","size":5,"mime_type":"text/plain","width":0,"height":0,"has_preview_image":false}"#.data(using: .utf8)!
 
         let file = try JSONDecoder.kChat.decode(KChatFileInfo.self, from: json)
 
         #expect(file.id == "file-id")
         #expect(file.userId == "user-id")
         #expect(file.postId == "post-id")
+        #expect(file.channelId == "channel-id")
         #expect(file.createAt == 1)
         #expect(file.updateAt == 2)
         #expect(file.deleteAt == 0)
