@@ -59,6 +59,11 @@ public struct CoreProduct: Codable, Equatable, Sendable {
     public let serviceId: Int?
     public let productId: Int?
     public let name: String?
+    public let serviceName: String?
+    public let customerName: String?
+    public let internalName: String?
+    public let uniqueId: Int?
+    public let expiredAt: Int?
     public let createdAt: Int?
     public let status: String?
     public let teams: CoreResourceValue?
@@ -81,7 +86,7 @@ public enum CoreResourcesRequests {
 }
 
 public struct CoreResourcesService: Sendable {
-    private let client: InfomaniakAPIClient
+    let client: InfomaniakAPIClient
     public init(client: InfomaniakAPIClient) {
         self.client = client
     }
