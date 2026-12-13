@@ -15,7 +15,7 @@ public struct APIClientConfiguration: Sendable {
     public let bearerToken: String
 
     /// Creates an API client configuration.
-    public init(baseURL: URL = Self.defaultBaseURL, bearerToken: String) {
+    public init(baseURL: URL = Self.defaultBaseURL, bearerToken: String = "") {
         self.baseURL = baseURL
         self.bearerToken = bearerToken
     }

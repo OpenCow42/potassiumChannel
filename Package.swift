@@ -13,6 +13,8 @@ let package = Package(
         .visionOS(.v1),
     ],
     products: [
+        .library(name: "PotassiumTools", targets: ["PotassiumTools"]),
+        .library(name: "PotassiumCoreResources", targets: ["PotassiumCoreResources"]),
         .library(
             name: "PotassiumChannelCore",
             targets: ["PotassiumChannelCore"]
@@ -39,6 +41,10 @@ let package = Package(
         ),
     ],
     targets: [
+        .target(name: "PotassiumTools", dependencies: ["PotassiumChannelCore"]),
+        .testTarget(name: "PotassiumToolsTests", dependencies: ["PotassiumTools", "PotassiumChannelCore"]),
+        .target(name: "PotassiumCoreResources", dependencies: ["PotassiumChannelCore"]),
+        .testTarget(name: "PotassiumCoreResourcesTests", dependencies: ["PotassiumCoreResources", "PotassiumChannelCore"]),
         .target(
             name: "PotassiumChannelCore"
         ),

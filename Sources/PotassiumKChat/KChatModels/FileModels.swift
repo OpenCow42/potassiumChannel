@@ -17,6 +17,7 @@ public struct KChatFileInfo: Codable, Equatable, Sendable {
     public let id: String?
     public let userId: String?
     public let postId: String?
+    public let channelId: String?
     public let createAt: Int64?
     public let updateAt: Int64?
     public let deleteAt: Int64?
@@ -32,6 +33,7 @@ public struct KChatFileInfo: Codable, Equatable, Sendable {
         id: String? = nil,
         userId: String? = nil,
         postId: String? = nil,
+        channelId: String? = nil,
         createAt: Int64? = nil,
         updateAt: Int64? = nil,
         deleteAt: Int64? = nil,
@@ -46,6 +48,7 @@ public struct KChatFileInfo: Codable, Equatable, Sendable {
         self.id = id
         self.userId = userId
         self.postId = postId
+        self.channelId = channelId
         self.createAt = createAt
         self.updateAt = updateAt
         self.deleteAt = deleteAt

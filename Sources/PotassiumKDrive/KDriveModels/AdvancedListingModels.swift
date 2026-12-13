@@ -192,3 +192,20 @@ public struct KDrivePartialFileActivity: Codable, Equatable, Sendable {
         self.file = file
     }
 }
+
+/// Pagination and sorting options for files in a category.
+public struct ListKDriveCategoryFilesOptions: Equatable, Sendable {
+    public let cursor: String?
+    public let limit: Int?
+    public let orderBy: [String]
+    public let order: String?
+    public let orderFor: [String: String]
+
+    public init(cursor: String? = nil, limit: Int? = nil, orderBy: [String] = [], order: String? = nil, orderFor: [String: String] = [:]) {
+        self.cursor = cursor
+        self.limit = limit
+        self.orderBy = orderBy
+        self.order = order
+        self.orderFor = orderFor
+    }
+}

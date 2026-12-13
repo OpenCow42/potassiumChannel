@@ -509,3 +509,15 @@ public struct KChatService: Sendable {
         return body
     }
 }
+
+extension KChatService {
+    public func searchTeamPosts(teamId: String, options: KChatTeamSearchOptions) async throws -> KChatPostSearchResult {
+        try await client.send(KChatRequests.searchTeamPosts(teamId: teamId, options: options))
+    }
+    public func searchTeamFiles(teamId: String, options: KChatTeamSearchOptions) async throws -> KChatFileSearchResult {
+        try await client.send(KChatRequests.searchTeamFiles(teamId: teamId, options: options))
+    }
+    public func listTeamTopThreads(teamId: String, timeRange: String, page: Int? = nil, perPage: Int? = nil) async throws -> KChatTopThreads {
+        try await client.send(KChatRequests.listTeamTopThreads(teamId: teamId, timeRange: timeRange, page: page, perPage: perPage))
+    }
+}

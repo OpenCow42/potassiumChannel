@@ -73,7 +73,9 @@ public struct InfomaniakAPIClient: Sendable {
     }
 
     private func applyDefaultHeaders(to urlRequest: inout URLRequest, hasBody: Bool) {
-        urlRequest.setValue("Bearer \(configuration.bearerToken)", forHTTPHeaderField: "Authorization")
+        if !configuration.bearerToken.isEmpty {
+            urlRequest.setValue("Bearer \(configuration.bearerToken)", forHTTPHeaderField: "Authorization")
+        }
         urlRequest.setValue("application/json", forHTTPHeaderField: "Accept")
 
         if hasBody {

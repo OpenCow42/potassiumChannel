@@ -171,3 +171,21 @@ public struct MailService: Sendable {
         try await client.send(MailRequests.currentMyKSuite(includedResources: includedResources))
     }
 }
+
+extension MailService {
+    public func checkMailboxPermission(mailboxes: [[String]], permission: String) async throws -> InfomaniakResponse<Bool> {
+        try await client.send(MailRequests.checkMailboxPermission(mailboxes: mailboxes, permission: permission))
+    }
+    public func listEmailSnippets(mailHostingId: Int, mailboxName: String, includedResources: String? = nil, page: Int? = nil, perPage: Int? = nil, order: String? = nil, orderBy: [String] = [], orderFor: [String: String] = [:]) async throws -> PaginatedInfomaniakResponse<[MailJSONValue]> {
+        try await client.send(MailRequests.listEmailSnippets(mailHostingId: mailHostingId, mailboxName: mailboxName, includedResources: includedResources, page: page, perPage: perPage, order: order, orderBy: orderBy, orderFor: orderFor))
+    }
+    public func mailboxLogsHaveAccess(mailHostingId: Int, mailboxName: String) async throws -> InfomaniakResponse<Bool> {
+        try await client.send(MailRequests.mailboxLogsHaveAccess(mailHostingId: mailHostingId, mailboxName: mailboxName))
+    }
+    public func listMailboxLogs(mailHostingId: Int, mailboxName: String, way: String, startAt: Int, endAt: Int, options: MailLogOptions = .init()) async throws -> InfomaniakResponse<[MailJSONValue]> {
+        try await client.send(MailRequests.listMailboxLogs(mailHostingId: mailHostingId, mailboxName: mailboxName, way: way, startAt: startAt, endAt: endAt, options: options))
+    }
+    public func getMailboxLogStatus(mailHostingId: Int, mailboxName: String, way: String, messageId: String, date: Int? = nil, email: String? = nil, page: Int? = nil, perPage: Int? = nil) async throws -> InfomaniakResponse<MailJSONValue> {
+        try await client.send(MailRequests.getMailboxLogStatus(mailHostingId: mailHostingId, mailboxName: mailboxName, way: way, messageId: messageId, date: date, email: email, page: page, perPage: perPage))
+    }
+}
