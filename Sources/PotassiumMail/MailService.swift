@@ -189,3 +189,151 @@ extension MailService {
         try await client.send(MailRequests.getMailboxLogStatus(mailHostingId: mailHostingId, mailboxName: mailboxName, way: way, messageId: messageId, date: date, email: email, page: page, perPage: perPage))
     }
 }
+
+extension MailService {
+    /// Lists the recursive folder tree on the Mail application host.
+    public func listFolderTree(
+        mailboxUUID: String,
+        includedResources: String? = "ik-static"
+    ) async throws -> InfomaniakResponse<[MailFolderNode]> {
+        try await client.send(MailRequests.listFolderTree(mailboxUUID: mailboxUUID, includedResources: includedResources))
+    }
+
+    /// Adds a folder at the root or under an existing folder path on the Mail application host.
+    public func createFolder(
+        mailboxUUID: String,
+        name: String,
+        parentPath: String? = nil
+    ) async throws -> InfomaniakResponse<MailFolderNode> {
+        try await client.send(MailRequests.createFolder(mailboxUUID: mailboxUUID, name: name, parentPath: parentPath))
+    }
+
+    /// Renames a folder identified by its server ID on the Mail application host.
+    public func renameFolder(
+        mailboxUUID: String,
+        folderId: String,
+        name: String
+    ) async throws -> InfomaniakResponse<MailFolderNode> {
+        try await client.send(MailRequests.renameFolder(mailboxUUID: mailboxUUID, folderId: folderId, name: name))
+    }
+
+    /// Moves a folder under the destination folder identified by its server ID on the Mail application host.
+    public func moveFolder(
+        mailboxUUID: String,
+        folderId: String,
+        destinationFolderId: String
+    ) async throws -> InfomaniakResponse<MailFolderNode> {
+        try await client.send(MailRequests.moveFolder(mailboxUUID: mailboxUUID, folderId: folderId, destinationFolderId: destinationFolderId))
+    }
+
+    /// Deletes the identified folder on the Mail application host.
+    public func deleteFolder(
+        mailboxUUID: String,
+        folderId: String
+    ) async throws -> InfomaniakResponse<Bool> {
+        try await client.send(MailRequests.deleteFolder(mailboxUUID: mailboxUUID, folderId: folderId))
+    }
+}
+
+extension MailService {
+    /// Lists the folder names the filtering API accepts on the public API host.
+    public func listMailboxFilterFolders(
+        mailHostingId: Int,
+        mailboxName: String
+    ) async throws -> InfomaniakResponse<MailboxFilterFolders> {
+        try await client.send(MailRequests.listMailboxFilterFolders(mailHostingId: mailHostingId, mailboxName: mailboxName))
+    }
+
+    /// Reads the active filtering mode, standard rules, and advanced scripts on the public API host.
+    public func listMailboxFilters(
+        mailHostingId: Int,
+        mailboxName: String
+    ) async throws -> InfomaniakResponse<MailboxFilterConfiguration> {
+        try await client.send(MailRequests.listMailboxFilters(mailHostingId: mailHostingId, mailboxName: mailboxName))
+    }
+
+    /// Adds one standard rule.
+    public func createMailboxFilter(
+        mailHostingId: Int,
+        mailboxName: String,
+        payload: MailFilterPayload
+    ) async throws -> InfomaniakResponse<Bool> {
+        try await client.send(MailRequests.createMailboxFilter(mailHostingId: mailHostingId, mailboxName: mailboxName, payload: payload))
+    }
+
+    /// Updates the standard rule identified by its previous name.
+    public func updateMailboxFilter(
+        mailHostingId: Int,
+        mailboxName: String,
+        oldName: String,
+        payload: MailFilterPayload
+    ) async throws -> InfomaniakResponse<Bool> {
+        try await client.send(MailRequests.updateMailboxFilter(mailHostingId: mailHostingId, mailboxName: mailboxName, oldName: oldName, payload: payload))
+    }
+
+    /// Deletes one named standard rule.
+    public func deleteMailboxFilter(
+        mailHostingId: Int,
+        mailboxName: String,
+        name: String
+    ) async throws -> InfomaniakResponse<Bool> {
+        try await client.send(MailRequests.deleteMailboxFilter(mailHostingId: mailHostingId, mailboxName: mailboxName, name: name))
+    }
+
+    /// Enables or disables one standard rule.
+    public func setMailboxFilterActivation(
+        mailHostingId: Int,
+        mailboxName: String,
+        name: String,
+        isEnabled: Bool
+    ) async throws -> InfomaniakResponse<Bool> {
+        try await client.send(MailRequests.setMailboxFilterActivation(mailHostingId: mailHostingId, mailboxName: mailboxName, name: name, isEnabled: isEnabled))
+    }
+
+    /// Sets the execution order using the complete list of standard rule names.
+    public func reorderMailboxFilters(
+        mailHostingId: Int,
+        mailboxName: String,
+        order: [String]
+    ) async throws -> InfomaniakResponse<Bool> {
+        try await client.send(MailRequests.reorderMailboxFilters(mailHostingId: mailHostingId, mailboxName: mailboxName, order: order))
+    }
+
+    /// Adds one advanced Sieve script.
+    public func createMailboxSieveScript(
+        mailHostingId: Int,
+        mailboxName: String,
+        payload: MailSieveScriptPayload
+    ) async throws -> InfomaniakResponse<Bool> {
+        try await client.send(MailRequests.createMailboxSieveScript(mailHostingId: mailHostingId, mailboxName: mailboxName, payload: payload))
+    }
+
+    /// Updates the advanced Sieve script identified by its previous name.
+    public func updateMailboxSieveScript(
+        mailHostingId: Int,
+        mailboxName: String,
+        oldName: String,
+        payload: MailSieveScriptPayload
+    ) async throws -> InfomaniakResponse<Bool> {
+        try await client.send(MailRequests.updateMailboxSieveScript(mailHostingId: mailHostingId, mailboxName: mailboxName, oldName: oldName, payload: payload))
+    }
+
+    /// Deletes one named advanced Sieve script.
+    public func deleteMailboxSieveScript(
+        mailHostingId: Int,
+        mailboxName: String,
+        name: String
+    ) async throws -> InfomaniakResponse<Bool> {
+        try await client.send(MailRequests.deleteMailboxSieveScript(mailHostingId: mailHostingId, mailboxName: mailboxName, name: name))
+    }
+
+    /// Enables or disables one advanced Sieve script.
+    public func setMailboxSieveScriptActivation(
+        mailHostingId: Int,
+        mailboxName: String,
+        name: String,
+        isEnabled: Bool
+    ) async throws -> InfomaniakResponse<Bool> {
+        try await client.send(MailRequests.setMailboxSieveScriptActivation(mailHostingId: mailHostingId, mailboxName: mailboxName, name: name, isEnabled: isEnabled))
+    }
+}

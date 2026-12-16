@@ -39,6 +39,19 @@ results.
 For a quick shape check, count test files by product under `Tests/` and compare
 that with the request families listed below.
 
+## Mail organization coverage added December 16, 2026
+
+| API | SDK coverage |
+| --- | --- |
+| Mail application folder tree | Typed recursive listing, root and nested creation, rename, move, and delete. |
+| Public Mail hosting folders | Read linked-mailbox folder names and configured special folder mappings. |
+| Public Mail hosting filters | Read filtering mode, ordered rules, templates, and scripts. Create, update, delete, activate, and reorder standard rules. |
+| Public Mail hosting Sieve | Create, update, delete, and activate scripts. Read scripts through the filtering configuration. |
+
+Swift Testing exercises the request shapes, recursive response, filter and script
+wire types, and HTTP failures with synthetic fixtures and mocked transport. The
+dated manual totals above describe the original snapshot.
+
 ## Documentation correctness
 
 - Keep this audit independent of private or sibling-repository progress notes.
@@ -70,8 +83,8 @@ that with the request families listed below.
    - `POST /1/mail_hostings/{mail_hosting_id}/mailing_lists`
    - `PUT /1/mail_hostings/{mail_hosting_id}/mailing_lists/{mailing_list_name}/send`
 3. Add read-first hosting clusters before broad mutations:
-   - preferences, signatures/templates, auto replies, filters, redirections,
-     mailbox auth/folders, webmail/device accesses, invitations, mailing lists.
+   - preferences, signatures/templates, auto replies, redirections,
+     webmail/device accesses, invitations, mailing lists.
 4. Add destructive/admin mutations only with fixture-gated tests and rollback
    notes, following the existing alias/forwarding pattern.
 

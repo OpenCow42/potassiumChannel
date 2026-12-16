@@ -23,8 +23,8 @@ transport code or endpoint-specific DTOs into each application.
   drive discovery, files, trash, comments, access, sharing, search,
   activity/statistics, imports, transfers, settings, and preferences.
 - `PotassiumMail`: Mail request builders, models, and service methods for
-  mailboxes, folders, threads, messages, quota, draft operations, scheduling,
-  and mailbox discovery.
+  mailboxes, folder trees and mutations, standard filters, advanced Sieve
+  scripts, threads, messages, quota, draft operations, and scheduling.
 - `PotassiumKChat`: kChat request builders, models, and service methods for
   teams, channels, users, posts, files, search, sidebar metadata, and client
   configuration.
@@ -103,6 +103,60 @@ client recovery; arbitrary response headers are deliberately not exposed.
 kDrive file responses expose optional `revisedAt` and `etag` values. Request
 the `etag` included resource and treat the returned value as opaque; it can be
 passed to `UploadKDriveFileOptions.ifMatch` for conditional file replacement.
+
+## Mail Folders And Server-Side Filtering
+
+Use the Mail application host for folder tree operations. Folder creation
+accepts the parent folder's `path`, while rename, move, and delete use folder
+IDs from the tree. The move destination is also a folder ID.
+
+```swift
+import PotassiumMail
+
+let application = MailService.mailHost(bearerToken: token)
+let tree = try await application.listFolderTree(mailboxUUID: mailboxUUID)
+if let parent = tree.data.first(where: { $0.path == "Receipts" }) {
+    let folder = try await application.createFolder(
+        mailboxUUID: mailboxUUID,
+        name: "2026",
+        parentPath: parent.path
+    )
+}
+```
+
+Use the public API host for a mailbox linked to the authenticated user. Read
+`useScripts` and `preventScript` from the configuration before choosing a rule
+or script operation. `listMailboxFilterFolders` supplies the exact names used
+for move and copy actions.
+
+```swift
+let settings = MailService(bearerToken: token)
+let configuration = try await settings.listMailboxFilters(mailHostingId: 42, mailboxName: "alice")
+let folders = try await settings.listMailboxFilterFolders(mailHostingId: 42, mailboxName: "alice")
+let rule = MailFilterPayload(
+    name: "Receipts",
+    isEnabled: false,
+    hasAllOf: true,
+    conditions: [.init(property: "subject", comparisonOperator: "contains", value: "Receipt")],
+    actions: [.init(type: "flag_seen"), .init(type: "stop")]
+)
+if !configuration.data.useScripts {
+    let created = try await settings.createMailboxFilter(mailHostingId: 42, mailboxName: "alice", payload: rule)
+}
+```
+
+Standard rules support `body`, `cc`, `from`, `reply-to`, `size`, `subject`,
+`to`, and `x-infomaniak-type`. The unquoted comparison operators include
+`begin`, `contains`, `end`, `is`, `matches`, their `not` variants, `over`,
+and `under`. Supported actions are `copy`, `discard`, `flag_seen`, `forward`,
+`move`, and `stop`. The update methods use the previous name to target one
+rule or script. Reorder takes the complete list of standard rule names.
+
+The configuration read returns script content for inspection and export.
+Use `MailSieveScriptPayload` to import source through script creation or
+update. The API exposes activation for individual rules and scripts.
+There is no dedicated endpoint in the Mail specification for script validation
+or switching the mailbox-wide filtering mode.
 
 ## Migration From The Old Module
 

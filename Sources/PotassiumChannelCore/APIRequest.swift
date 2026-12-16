@@ -17,18 +17,23 @@ public struct APIRequest<Response: Decodable & Sendable>: Sendable {
     /// The request body, when the endpoint requires one.
     public let body: Data?
 
+    /// Whether to encode literal plus signs for servers that decode them as spaces.
+    public let encodeLiteralQueryPlus: Bool
+
     /// Creates a typed API request.
     public init(
         method: HTTPMethod,
         path: String,
         queryParameters: [QueryParameter] = [],
         headers: [HTTPHeader] = [],
-        body: Data? = nil
+        body: Data? = nil,
+        encodeLiteralQueryPlus: Bool = false
     ) {
         self.method = method
         self.path = path
         self.queryParameters = queryParameters
         self.headers = headers
         self.body = body
+        self.encodeLiteralQueryPlus = encodeLiteralQueryPlus
     }
 }

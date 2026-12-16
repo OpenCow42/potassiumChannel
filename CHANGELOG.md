@@ -4,6 +4,12 @@ All notable public changes to this package are summarized here.
 
 ## Unreleased
 
+## 0.4.0 — 2026-12-16
+
+- Added typed Mail folder tree, create, rename, move and delete requests. Existing raw folder reads remain available.
+- Added Mail Hosting filter destination discovery, standard rule and advanced Sieve management, activation and standard rule ordering. Named deletes preserve literal plus signs.
+- Includes previously merged Mail diagnostics, account, product and reference data, public FAQs, kDrive category and activity options, and kChat search and top threads.
+
 ## 0.3.0 — 2026-08-13
 
 - Fixed the default included-resource set for advanced kDrive directory
