@@ -145,3 +145,18 @@ personal accounts.
 - [Contributing](CONTRIBUTING.md)
 - [Changelog](CHANGELOG.md)
 - [License](LICENSE)
+
+## Mail folders and server rules
+
+Use `MailService.mailHost(bearerToken:)` with a discovered mailbox UUID for
+`listFolders`, `createFolder`, `renameFolder`, `moveFolder` and `deleteFolder`.
+Creation takes a parent path. Moving takes the destination folder ID.
+These are the Mail application routes, outside the Mail Hosting OpenAPI export.
+Check roles, children and message counts before deleting a folder.
+
+Use `MailService(bearerToken:)` with a hosting ID and mailbox local part for
+`listMailboxFilters` and `listMailboxFilterFolders`. Check `useScripts`
+before writing and require `preventScript == false` for script changes.
+The SDK provides the individual API operations. Callers must preserve other
+rules, pass the complete name list for reorder and explicitly manage activation.
+The API has no standalone Sieve validator. See the [mailbox filter contract](https://developer.infomaniak.com/docs/api/get/1/mail_hostings/%7Bmail_hosting_id%7D/mailboxes/%7Bmailbox_name%7D/auth/filters).

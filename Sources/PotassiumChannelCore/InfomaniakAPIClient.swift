@@ -44,6 +44,9 @@ public struct InfomaniakAPIClient: Sendable {
 
         components.percentEncodedPath = percentEncodedPath(for: request.path, basePath: components.path)
         components.queryItems = queryItems(from: request.queryParameters)
+        // Form-style query parsers treat a literal plus as a space.
+        components.percentEncodedQuery = components.percentEncodedQuery?
+            .replacingOccurrences(of: "+", with: "%2B")
 
         guard let url = components.url else {
             throw APIClientError.invalidURL(path: request.path)
