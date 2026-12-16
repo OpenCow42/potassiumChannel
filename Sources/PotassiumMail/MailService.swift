@@ -3,7 +3,7 @@ import PotassiumChannelCore
 
 /// A high-level service for Infomaniak Mail API operations.
 public struct MailService: Sendable {
-    private let client: InfomaniakAPIClient
+    let client: InfomaniakAPIClient
 
     /// Creates a Mail service backed by an API client.
     public init(client: InfomaniakAPIClient) {

@@ -4,6 +4,21 @@ All notable public changes to this package are summarized here.
 
 ## Unreleased
 
+## 0.4.0 — 2026-12-16
+
+- Added Mail application folder creation, nested creation, rename, move to
+  another folder and deletion. Folder properties include paths, roles,
+  children and message counts.
+- Added Mail Hosting mailbox filter and Sieve configuration reads, folder
+  destination lookup, typed rule and script writes, activation and standard
+  rule ordering. Response models retain unrecognized fields.
+- Encoded literal plus signs in query values so names survive form-style
+  decoding, including deletion by rule or script name.
+- Included the Core Resources account, product, role and regional reference
+  reads, public Tools FAQ APIs, kChat team search and top threads, kDrive
+  category listing and activity language, and Mail Hosting diagnostics
+  introduced since 0.3.0. No existing public API was removed.
+
 ## 0.3.0 — 2026-08-13
 
 - Fixed the default included-resource set for advanced kDrive directory
